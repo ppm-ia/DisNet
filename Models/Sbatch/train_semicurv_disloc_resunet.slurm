@@ -1,0 +1,186 @@
+#!/bin/bash
+#SBATCH -J contrastive
+#SBATCH -N 1
+#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks-per-core=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=30:00:00
+#SBATCH --mem=10000
+
+module load cuda
+module load conda
+conda activate semicurv
+Epoch=1000
+lr=1e-3
+bs=8
+
+ssl=MeanTeacher
+AddUnlab=Disloc
+Dataset=Disloc
+RunName=real512_fusion
+RampupEpoch=500
+# Semicruv Disloc 
+# Training : networks (Unet++, Resunet, UnetSinLoc), loss: Elastic+ConsistMSE_loss_0.75, Elastic+CosineContrastiveNoExp_loss_0.75, Dice+ConsistMSE_loss, Dice+CosineContrastiveNoExp_loss, Augment: Affine, CTA, ALL
+
+
+
+
+#################
+#
+#
+# Resunet
+#
+################
+
+#######################################################
+#net=ResUNet
+#loss=Dice+ConsistMSE_loss
+#Augment=Affine
+#imglevel=Initial
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Dice+CosineContrastiveNoExp_loss
+#Augment=Affine
+#imglevel=Initial
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Elastic+ConsistMSE_loss_0.75
+#Augment=Affine
+#imglevel=Initial
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+net=ResUNet
+loss=Elastic+CosineContrastiveNoExp_loss_0.75
+Augment=Affine
+imglevel=Initial
+path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+python script_results_metrics_"$Dataset".py --folder $path_inference
+
+##########################
+############################
+
+########################################################
+#net=ResUNet
+#loss=Dice+ConsistMSE_loss
+#Augment=CTA
+#imglevel=CTA
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Dice+CosineContrastiveNoExp_loss
+#Augment=CTA
+#imglevel=CTA
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Elastic+ConsistMSE_loss_0.75
+#Augment=CTA
+#imglevel=CTA
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Elastic+CosineContrastiveNoExp_loss_0.75
+#Augment=CTA
+#imglevel=CTA
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+###########################
+############################
+
+########################################################
+#net=ResUNet
+#loss=Dice+ConsistMSE_loss
+#Augment=ALL
+#imglevel=ALL
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Dice+CosineContrastiveNoExp_loss
+#Augment=ALL
+#imglevel=ALL
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+########################################################
+#net=ResUNet
+#loss=Elastic+ConsistMSE_loss_0.75
+#Augment=ALL
+#imglevel=ALL
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+#######################################################
+#net=ResUNet
+#loss=Elastic+CosineContrastiveNoExp_loss_0.75
+#Augment=ALL
+#imglevel=ALL
+#path_ckpt=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/ckpt/
+#path_inference=/tmpdir/mompiou/semicurv/Results/"$ssl"_"$Dataset"_"$net"_"$loss"_"$Augment"_"$imglevel"_"$RunName"/pred/
+
+#python main.py --Mode train -lr $lr -ep $Epoch -bs $bs --RampupEpoch $RampupEpoch --ssl $ssl  --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --RunName $RunName
+#python main.py --Mode inference --TargetData $Dataset --net $net --loss $loss  --Augment $Augment --image_level $imglevel --path_inference $path_inference  --Ckpt $path_ckpt --type_img initial
+#python script_results_metrics_"$Dataset".py --folder $path_inference
+
+
+

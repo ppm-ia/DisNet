@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<root>
+  <grains>
+   <grain tag="0">
+   <material name="Fe"/>
+   <global_cs x="0" y="0" z="0" phi1="0.017" PHI="0.105" phi2="-0.087"/>
+   <blob tag="0"/>
+   <linetype name="line"/>
+   </grain>
+  </grains>
+ </root>

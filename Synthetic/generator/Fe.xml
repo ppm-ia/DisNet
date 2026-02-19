@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<root>
+    <materials>
+	    <material name="Fe">
+            <temperature value="300" />
+	        <stress name="Isotropic::Singular::Devincre1995" />
+            <distortion name="Isotropic::SingularSlice" cutoff="120" valueINcutoff="4e6" zmin="-1000" zmax="1000"/>
+<!--            <distortion name="Isotropic::NonSingular::NS" core_width="0" />-->
+            <displacement name="Isotropic::Singular::HirthLothe1982" />
+	        <force>
+		        <elastic name="Isotropic::NonSingular::Arsenlis2007" core_width="2.477" ltiny="1.e-8" thetac="1.e-3" />
+		        <core_energy name="CoreEnergy" Rext="52000" Rint="10" ltcorrection="0.01" />
+	        </force>
+	        <!--force mode="gausspoint" ngauss="5">
+		        <elastic name="IsotropicCai2" core_width="3" />
+		        <core_energy name="CoreEnergy" Rext="52000" Rint="10" ltcorrection="0.01" />
+		        </force-->      
+	        <!--force mode="linetension" >
+		        <core_energy name="LineTension" Rext="52000" Rint="10" />
+		        </force-->      
+	        <Voigt C11="242000" C12="146500" C44="112000" />
+	        <bravais crystallo="BCC" a="2.86" />
+	        <mobilitylaws>
+		        <tangeantial viscosity="0.4" length="10" />
+		        <mobility><constitutive system="{1-10}[111]" h="1" k="-1" l="0" bh="1" bk="1" bl="1" name="ViscousGlide" B="1" /></mobility>
+		        
+	        </mobilitylaws>
+	    </material>
+    </materials>
+</root>

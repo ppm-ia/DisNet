@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<root>
+    <integration time="0" dtime="10" dmax="20" saving_frequency="500"/>
+    <dump>
+	<images N="500"/>
+	<fields N="500"/>
+    </dump>	
+    <loading>
+	    <load name="ConstantStress" stress="RegularStress"
+              sig11="-600.0" sig22="0.0000" sig33="600.0"
+	          sig12="-600.0"  sig13="0.0000" sig23="600.00" >
+	        <stop name="nstep" nstep="1000" />
+	    </load>
+    </loading>
+    <fields>
+	    <xmin x="-10000" y="-10000" z="-1000"/>
+	    <xmax x="10000" y="10000" z="1000"/>
+	    <distortion nx="500" ny="500" nz="100" binary="true" export="dz"/>
+    </fields>
+    <discretization lmin="128." lmax="1024."/>
+    <intersection captureradius="2.0" captureangle="0.1" ltiny="1.0"/>
+    </root>

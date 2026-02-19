@@ -1,0 +1,21 @@
+Host:olympevolta4.bullx
+GPU:0
+Network:ResUNet
+LearningRate:0.001
+Epoch:1000
+batchsize:8
+labelpercent:1
+loss:Elastic+CosineContrastiveNoExp_loss_0.75
+HingeC:0.01
+Temperature:1.0
+lp:2
+ssl:MeanTeacher
+EmaAlpha:0.99
+Gamma:1.0
+RampupEpoch:500
+RampupType:Exp
+Target Dataset:Disloc
+Aux Dataset:Disloc
+AddLocation:0
+SinPeriod:4
+Augment:Affine

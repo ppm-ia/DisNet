@@ -1,0 +1,14 @@
+Host:olympevolta9.bullx
+GPU:0
+Network:Ours_UNet
+LearningRate:0.001
+Epoch:800
+batchsize:32
+labelpercent:1
+ssl:FullSup
+Gamma:1.0
+RampupEpoch:500
+Target Dataset:Simul
+Aux Dataset:Disloc
+AddLocation:0
+Augment:Affine

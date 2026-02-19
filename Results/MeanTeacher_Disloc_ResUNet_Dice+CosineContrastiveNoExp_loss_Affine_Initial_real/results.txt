@@ -1,0 +1,15 @@
+Train:
+Acc: 97.48%
+Macro Average IoU: 54.37%
+Micro Average IoU: 55.60%
+Val:
+Acc: 97.23%
+Macro Average  IoU: 56.01%
+Micro Average  IoU: 54.77%
+Test:
+Acc: 97.23%
+Macro Average  IoU: 56.01%
+Micro Average  IoU: 54.77%
+AIU: 55.49%
+Macro Average  F1: 71.34%
+Micro Average  F1: 70.67%

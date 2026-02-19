@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<root>
+  <topology>
+   <bot_left_corner x="40000." y="40000." z="45000." />
+   <upp_right_corner x="50000." y="50000." z="50000." />
+   <pbc x="true" y="true" z="true" />
+   <blobs>
+     <blob tag="0" object="Infinite" />     
+    </blobs>
+  </topology>
+ </root>

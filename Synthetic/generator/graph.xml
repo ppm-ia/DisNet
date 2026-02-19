@@ -1,0 +1,38 @@
+<root>
+  <nanostructure>
+    <object name="GlissileLoop" h="-1" k="0" l="1" bh="1" bk="1" bl="1" cx="-7489" cy="8789" cz="3574" radius="1156" nsides="42"/>
+    <object name="FrankRead_edge" h="1" k="0" l="1" bh="1" bk="-1" bl="-1" cx="-4240" cy="5251" cz="5007" length="1400"/>
+    <object name="GlissileLoop" h="-1" k="1" l="0" bh="1" bk="1" bl="-1" cx="5314" cy="3159" cz="405" radius="1648" nsides="42"/>
+    <object name="FrankRead_edge" h="0" k="1" l="1" bh="1" bk="1" bl="-1" cx="4134" cy="1352" cz="2771" length="1400"/>
+    <object name="FrankRead_screw" h="0" k="-1" l="1" bh="1" bk="1" bl="1" cx="1254" cy="6411" cz="8353" length="1400"/>
+    <object name="GlissileLoop" h="0" k="-1" l="1" bh="1" bk="1" bl="1" cx="4789" cy="2220" cz="-559" radius="1162" nsides="42"/>
+    <object name="FrankRead_screw" h="0" k="1" l="1" bh="-1" bk="1" bl="-1" cx="-6784" cy="7171" cz="5002" length="1400"/>
+    <object name="FrankRead_screw" h="1" k="1" l="0" bh="-1" bk="1" bl="-1" cx="-3415" cy="6539" cz="6916" length="1400"/>
+    <object name="FrankRead_screw" h="0" k="1" l="1" bh="-1" bk="1" bl="-1" cx="600" cy="-3788" cz="5691" length="1400"/>
+    <object name="FrankRead_screw" h="0" k="1" l="1" bh="1" bk="1" bl="-1" cx="3917" cy="5766" cz="3889" length="1400"/>
+    <object name="FrankRead_screw" h="-1" k="1" l="0" bh="1" bk="1" bl="1" cx="7796" cy="654" cz="4984" length="1400"/>
+    <object name="FrankRead_screw" h="1" k="1" l="0" bh="-1" bk="1" bl="1" cx="3260" cy="-3484" cz="6890" length="1400"/>
+    <object name="GlissileLoop" h="-1" k="0" l="1" bh="1" bk="1" bl="1" cx="-4117" cy="-988" cz="1029" radius="1743" nsides="42"/>
+    <object name="GlissileLoop" h="0" k="-1" l="1" bh="1" bk="1" bl="1" cx="1295" cy="-3716" cz="4123" radius="1909" nsides="42"/>
+    <object name="GlissileLoop" h="-1" k="1" l="0" bh="1" bk="1" bl="-1" cx="8128" cy="2789" cz="-546" radius="1541" nsides="42"/>
+    <object name="GlissileLoop" h="1" k="0" l="1" bh="1" bk="-1" bl="-1" cx="-1491" cy="-1127" cz="4080" radius="1438" nsides="42"/>
+    <object name="FrankRead_screw" h="-1" k="0" l="1" bh="1" bk="1" bl="1" cx="8043" cy="-7448" cz="8474" length="1400"/>
+    <object name="FrankRead_screw" h="-1" k="1" l="0" bh="1" bk="1" bl="-1" cx="1728" cy="8458" cz="5094" length="1400"/>
+    <object name="FrankRead_screw" h="1" k="0" l="1" bh="1" bk="-1" bl="-1" cx="-6236" cy="-4717" cz="4286" length="1400"/>
+    <object name="FrankRead_screw" h="-1" k="1" l="0" bh="1" bk="1" bl="1" cx="-8590" cy="-4654" cz="3566" length="1400"/>
+    <object name="FrankRead_edge" h="0" k="1" l="1" bh="-1" bk="1" bl="-1" cx="2637" cy="-5918" cz="4826" length="1400"/>
+    <object name="FrankRead_edge" h="1" k="1" l="0" bh="-1" bk="1" bl="-1" cx="-4951" cy="7262" cz="3686" length="1400"/>
+    <object name="FrankRead_edge" h="0" k="-1" l="1" bh="1" bk="1" bl="1" cx="580" cy="3417" cz="2639" length="1400"/>
+    <object name="GlissileLoop" h="1" k="1" l="0" bh="-1" bk="1" bl="-1" cx="-6715" cy="3749" cz="5405" radius="1820" nsides="42"/>
+    <object name="FrankRead_screw" h="0" k="-1" l="1" bh="1" bk="1" bl="1" cx="-7368" cy="-6582" cz="7043" length="1400"/>
+    <object name="FrankRead_screw" h="1" k="0" l="1" bh="1" bk="-1" bl="-1" cx="1272" cy="-8389" cz="8592" length="1400"/>
+    <object name="FrankRead_screw" h="0" k="1" l="1" bh="1" bk="1" bl="-1" cx="6696" cy="-4095" cz="6998" length="1400"/>
+    <object name="GlissileLoop" h="1" k="0" l="1" bh="1" bk="1" bl="-1" cx="-3411" cy="-1879" cz="-6455" radius="1587" nsides="42"/>
+    <object name="FrankRead_edge" h="0" k="-1" l="1" bh="-1" bk="1" bl="1" cx="2739" cy="-1228" cz="6355" length="1400"/>
+    <object name="FrankRead_edge" h="0" k="-1" l="1" bh="-1" bk="1" bl="1" cx="-7436" cy="7189" cz="4601" length="1400"/>
+    <object name="FrankRead_edge" h="1" k="1" l="0" bh="-1" bk="1" bl="-1" cx="1632" cy="3207" cz="4739" length="1400"/>
+    <object name="GlissileLoop" h="0" k="-1" l="1" bh="-1" bk="1" bl="1" cx="1900" cy="-5582" cz="1498" radius="1189" nsides="42"/>
+    <object name="GlissileLoop" h="0" k="1" l="1" bh="-1" bk="1" bl="-1" cx="6815" cy="951" cz="-1132" radius="1878" nsides="42"/>
+    <object name="FrankRead_edge" h="1" k="1" l="0" bh="-1" bk="1" bl="-1" cx="-4312" cy="-343" cz="6084" length="1400"/>
+  </nanostructure>
+</root>

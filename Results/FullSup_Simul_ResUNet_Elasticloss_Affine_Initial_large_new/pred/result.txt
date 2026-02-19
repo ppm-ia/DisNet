@@ -1,0 +1,9 @@
+jc : 56.73%
+acc : 87.43%
+dice : 71.42%
+specificity : 75.69%
+sensitivity : 99.18%
+f1_score : 71.7%
+precision : 70.46%
+haussedorf : 21.75
+cal : 89.44%
