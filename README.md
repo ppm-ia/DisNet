@@ -1,3 +1,6 @@
+[![DOI:10.1016/j.ultramic.2026.114334](https://zenodo.org/badge/DOI/10.1016/j.ultramic.2026.114334.svg)](https://doi.org/10.1016/j.ultramic.2026.114334)
+[![DOI](https://zenodo.org/badge/1161829946.svg)](https://doi.org/10.5281/zenodo.18710147)
+
 DisNet: deep learning approaches for dislocation segmentation in TEM
 ==================================
 
